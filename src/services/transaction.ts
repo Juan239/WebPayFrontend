@@ -6,8 +6,23 @@ export interface TransactionResponse {
 export interface TransactionResult {
   status: string
   amount: number
+  response_code?: number
+  buy_order?: string
+  transaction_date?: string
   authorization_code?: string
+  payment_type_code?: string
+  installments_number?: number
   card_detail?: { card_number?: string }
+}
+
+async function getErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = (await res.json()) as { error?: string }
+    if (body?.error) return body.error
+  } catch {
+    // Si la respuesta no es JSON válido, usamos el mensaje por defecto
+  }
+  return `Error ${res.status}: ${fallback}`
 }
 
 export async function createTransaction(amount: number): Promise<TransactionResponse> {
@@ -18,7 +33,7 @@ export async function createTransaction(amount: number): Promise<TransactionResp
   })
 
   if (!res.ok) {
-    throw new Error(`Error ${res.status}: no se pudo crear la transacción`)
+    throw new Error(await getErrorMessage(res, 'no se pudo crear la transacción'))
   }
 
   return res.json()
@@ -28,7 +43,7 @@ export async function confirmTransaction(tokenWs: string): Promise<TransactionRe
   const res = await fetch(`/api/pago?token_ws=${encodeURIComponent(tokenWs)}`)
 
   if (!res.ok) {
-    throw new Error(`Error ${res.status}: no se pudo confirmar la transacción`)
+    throw new Error(await getErrorMessage(res, 'no se pudo confirmar la transacción'))
   }
 
   return res.json()

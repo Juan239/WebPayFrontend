@@ -17,9 +17,13 @@ function PagoPage() {
   const tokenWs = params.get('token_ws')
   const cancelled = !tokenWs && (params.has('TBK_TOKEN') || params.has('TBK_ORDEN_COMPRA'))
 
-  const [state, setState] = useState<State>(
-    cancelled ? { kind: 'cancelled' } : { kind: 'loading' },
-  )
+  const [state, setState] = useState<State>(() => {
+    if (cancelled) return { kind: 'cancelled' }
+    if (!tokenWs) {
+      return { kind: 'error', message: 'No se recibió un token de transacción válido.' }
+    }
+    return { kind: 'loading' }
+  })
   const started = useRef(false)
 
   useEffect(() => {
@@ -29,7 +33,7 @@ function PagoPage() {
     confirmTransaction(tokenWs)
       .then((result) =>
         setState(
-          result.status === 'AUTHORIZED'
+          result.status === 'AUTHORIZED' && result.response_code === 0
             ? { kind: 'success', result }
             : { kind: 'failed', result },
         ),
@@ -87,6 +91,12 @@ function PagoPage() {
                 : 'La transacción fue rechazada por WebPay.'}
             </p>
             <dl className="result">
+              {state.result.buy_order && (
+                <div>
+                  <dt>Orden de compra</dt>
+                  <dd>{state.result.buy_order}</dd>
+                </div>
+              )}
               <div>
                 <dt>Monto</dt>
                 <dd>{formatAmount(state.result.amount)}</dd>

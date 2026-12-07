@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import PaymentForm from './components/PaymentForm'
 import PagoPage from './pages/PagoPage'
 import { createTransaction } from './services/transaction'
@@ -33,7 +33,6 @@ function Home() {
       postToWebPay(url, token)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error inesperado')
-    } finally {
       setLoading(false)
     }
   }
@@ -75,6 +74,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/pago" element={<PagoPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
