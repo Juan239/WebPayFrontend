@@ -1,3 +1,5 @@
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+
 export interface TransactionResponse {
   token: string
   url: string
@@ -26,7 +28,7 @@ async function getErrorMessage(res: Response, fallback: string): Promise<string>
 }
 
 export async function createTransaction(amount: number): Promise<TransactionResponse> {
-  const res = await fetch('/api/transactions', {
+  const res = await fetch(`${API_BASE_URL}/api/transactions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ amount }),
@@ -40,7 +42,7 @@ export async function createTransaction(amount: number): Promise<TransactionResp
 }
 
 export async function confirmTransaction(tokenWs: string): Promise<TransactionResult> {
-  const res = await fetch('/api/pago', {
+  const res = await fetch(`${API_BASE_URL}/api/pago`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token_ws: tokenWs }),
