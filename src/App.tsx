@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import PaymentForm from './components/PaymentForm'
+import TestCardsPanel from './components/TestCardsPanel'
 import PagoPage from './pages/PagoPage'
 import { createTransaction } from './services/transaction'
 import './App.css'
@@ -40,31 +41,18 @@ function Home() {
   return (
     <main className="page">
       <section className="card">
-        <span className="brand">WebPay</span>
-        <h1>Pago seguro</h1>
+        <h1>
+          Integración de <span translate="no">WebPay</span>
+        </h1>
         <p className="lead">
-          Ingresa el monto y te redirigiremos a WebPay para completar la
-          transacción.
+          Ingresa un monto y te redirigirás a <span translate="no">WebPay</span>{' '}
+          para completar la transacción.
         </p>
 
         <PaymentForm onSubmit={handleSubmit} loading={loading} error={error} />
-
-        <p className="note">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="4" y="10" width="16" height="10" rx="2" />
-            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-          </svg>
-          Conexión segura
-        </p>
       </section>
+
+      <TestCardsPanel />
     </main>
   )
 }

@@ -40,7 +40,11 @@ export async function createTransaction(amount: number): Promise<TransactionResp
 }
 
 export async function confirmTransaction(tokenWs: string): Promise<TransactionResult> {
-  const res = await fetch(`/api/pago?token_ws=${encodeURIComponent(tokenWs)}`)
+  const res = await fetch('/api/pago', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token_ws: tokenWs }),
+  })
 
   if (!res.ok) {
     throw new Error(await getErrorMessage(res, 'no se pudo confirmar la transacción'))

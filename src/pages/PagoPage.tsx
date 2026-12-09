@@ -52,7 +52,7 @@ function PagoPage() {
   return (
     <main className="page">
       <section className="card">
-        <span className="brand">WebPay</span>
+        <span className="brand" translate="no">WebPay</span>
 
         {state.kind === 'loading' && (
           <>
@@ -68,7 +68,7 @@ function PagoPage() {
           <>
             <h1>Pago anulado</h1>
             <p className="lead">
-              Cancelaste la transacción en WebPay. No se realizó ningún cargo.
+              Cancelaste la transacción en WebPay.
             </p>
           </>
         )}

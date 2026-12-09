@@ -24,14 +24,16 @@ function PaymentForm({ onSubmit, loading, error }: PaymentFormProps) {
           <span aria-hidden="true">$</span>
           <input
             id="amount"
+            name="amount"
             type="number"
             inputMode="numeric"
             min="1"
             step="1"
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
-            placeholder="0"
+            placeholder="10000…"
             autoComplete="off"
+            spellCheck={false}
             required
             disabled={loading}
             aria-invalid={error ? true : undefined}
