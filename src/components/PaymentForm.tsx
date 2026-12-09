@@ -31,7 +31,7 @@ function PaymentForm({ onSubmit, loading, error }: PaymentFormProps) {
             step="1"
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
-            placeholder="10000…"
+            placeholder="10000"
             autoComplete="off"
             spellCheck={false}
             required
